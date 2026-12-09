@@ -1,10 +1,16 @@
 #include "rover.h"
 
-int main(int argc, char *argv) {
+
+int main(int argc, char *argv[]) {
     argc--; argv++; // *argv = --mode=MODE | if given 
-    if(argc > 1) {
+    if(argc > 0) {
         if(!strcmp(*argv, "--mode=recurse")) {
-            printf("recurse\n");
+            int i = 1, j = 1, flag;
+            getValues();
+            flag = recurse(&i, &j);
+            printf("thsi is it\n");
+            printf("Maximum number of samples to pick up is: %d\n", flag);
+            printf("Hello?\n");
         }
         else if(!strcmp(*argv, "--mode=memoize")) {
             printf("memoize\n");

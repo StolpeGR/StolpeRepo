@@ -5,7 +5,8 @@
 #include <stdlib.h>
 #include<string.h>
 
-
+unsigned int recurse(int *, int *);
+void getValues(); 
 
 
 #endif
