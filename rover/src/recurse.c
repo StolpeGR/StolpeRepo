@@ -62,7 +62,7 @@ unsigned int recurse(int *i, int *j) {
                 else if(recursive_calls > 0 && box == 'S') {
                     max1_count++; max2_count++;
                     count++;
-                    exit(0);
+                    return 0;
                 }
                 else continue;
                 
@@ -81,6 +81,8 @@ unsigned int recurse(int *i, int *j) {
                 int next = *j - 1;
                 int *k = &next; // αν δεν βάλουμε pointer k συνέχεια θα χάνεταο η πληοροφορία του *j
                 recursive_calls++;
+                printf("%d\n", count);
+                printf("maybe here?\n");
                 recurse(i, k);
             }
             else if(*j == 1 && *i > 1 && *i <= rows) {
@@ -97,7 +99,7 @@ unsigned int recurse(int *i, int *j) {
                 int next = *i - 1;
                 int *k = &next;
                 recursive_calls++;
-                recurse(k, j);
+                recurse(i, k);
             }
             else if(*i > 1 && *i <= rows && *j > 1 && *j <= columns) {
                 box = getchar();
