@@ -5,17 +5,15 @@ int main(int argc, char *argv[]) {
     argc--; argv++; // *argv = --mode=MODE | if given 
     if(argc > 0) {
         if(!strcmp(*argv, "--mode=recurse")) {
-            int i = 1, j = 1, flag;
-            getValues();
-            flag = recurse(&i, &j);
-            printf("thsi is it\n");
-            printf("Maximum number of samples to pick up is: %d\n", flag);
-            printf("Hello?\n");
+            char **array = getValuesArray();
+            extern int rows, columns; //https://stackoverflow.com/questions/6792930/how-do-i-share-a-global-variable-between-c-files
+            printf("Maximum number of samples to pick up is: %d\n", recurse(array, rows, columns));
+            free(array);
         }
         else if(!strcmp(*argv, "--mode=memoize")) {
             printf("memoize\n");
         }
-        if(!strcmp(*argv, "--mode=dp")) {
+        else if(!strcmp(*argv, "--mode=dp")) {
             printf("dp\n");
         }
         else {

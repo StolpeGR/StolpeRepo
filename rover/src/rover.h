@@ -5,8 +5,7 @@
 #include <stdlib.h>
 #include<string.h>
 
-unsigned int recurse(int *, int *);
-void getValues(); 
-
+char** getValuesArray(); 
+int recurse(char**, int , int);
 
 #endif
