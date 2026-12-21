@@ -6,23 +6,66 @@ int main(int argc, char *argv[]) {
     if(argc > 0) {
         if(!strcmp(*argv, "--mode=recurse")) {
             char **array = getValuesArray();
-            extern int rows, columns; //https://stackoverflow.com/questions/6792930/how-do-i-share-a-global-variable-between-c-files
+            if(array == NULL) {
+                fprintf(stderr, "Memory allocation failed\n");
+                exit(1);
+            }
             printf("Maximum number of samples to pick up is: %d\n", recurse(array, rows, columns));
+            for(int i = 0 ; i < rows+1 ; i++) {
+                free(array[i]);
+            }
             free(array);
         }
         else if(!strcmp(*argv, "--mode=memoize")) {
-            printf("memoize\n");
+            char **array = getValuesArraymem();
+            int **mem = memArray();
+            int values = memoize(array, mem, rows, columns);
+            justPrint();
+            printPath(array, mem, rows, columns);
+            printf("\nPicked up %d samples\n", values);
+            for(int i = 0 ; i < rows+1 ; i++) {
+                free(array[i]);
+                free(mem[i]);
+            }
+            free(array);
+            free(mem);
         }
         else if(!strcmp(*argv, "--mode=dp")) {
-            printf("dp\n");
-        }
+            if(argc == 2 && !strcmp(argv[1],"--mode=memoize")) {
+                fprintf(stderr, "Usage: ./rover [--mode=recurse|memoize|dp]\n");
+                return 1;
+            }
+            char **array = getValuesArraydp();
+            int **mem = memArraydp();
+            int values = dp(array, mem);
+            justPrint();
+            printPath(array, mem, rows, columns);
+            printf("\nPicked up %d samples\n", values);
+            for(int i = 0 ; i < rows + 1; i++) {
+                free(array[i]);
+                free(mem[i]);
+            }
+            free(array);
+            free(mem);
+         }
         else {
             fprintf(stderr, "Usage: ./rover [--mode=recurse|memoize|dp]\n");
             return 1;
         }
     }
-    else if (argc == 0) {
-        printf("It's up to me!\n");
+    else if (argc == 0) { //dp bottom up has better computation time (sometimes) check wiki ;)
+        char **array = getValuesArraydp();
+        int **mem = memArraydp();
+        int values = dp(array, mem);
+        justPrint();
+        printPath(array, mem, rows, columns);
+        printf("\nPicked up %d samples\n", values);
+        for(int i = 0 ; i < rows + 1; i++) {
+            free(array[i]);
+            free(mem[i]);
+        }
+        free(array);
+        free(mem);
     }
     else {
         fprintf(stderr, "Usage: ./rover [--mode=recurse|memoize|dp]\n");
