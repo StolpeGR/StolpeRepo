@@ -51,7 +51,7 @@ int** memArraydp() {
 }
 
 
-int dp(char **array, int **mem) {
+int dp(char **array, int **mem) { // βλέπε readme ;)
     int i, j;
     for(i = 1 ; i < rows + 1 ; i++) {
         for(j = 1 ; j < columns + 1 ; j++) {

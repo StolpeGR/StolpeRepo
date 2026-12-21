@@ -10,7 +10,7 @@ void noDotOrSmem(int box) {
 
 char** getValuesArraymem() {
     int ch, i, j, box;
-    if((ch = scanf("%d", &rows)) != 1 || rows <= 0) {
+    if((ch = scanf("%d", &rows)) != 1 || rows <= 0) { 
         fprintf(stderr, "Input error!\n");
         exit(1);
     }
@@ -21,13 +21,13 @@ char** getValuesArraymem() {
     }
     ch = getchar(); //white character
     char **array;
-    array = malloc((rows+1)*sizeof(char*));
+    array = malloc((rows+1)*sizeof(char*)); 
     for(i = 0 ; i < rows+1 ; i++) {
         array[i] = malloc((columns+1)*sizeof(char));
         for(j = 0 ; j < columns+1 ; j++) {
             if(i >= 1 && j >= 1) {
                 box = getchar();
-                while(1) {
+                while(1) { 
                     if(box == '\t' || box == '\r' || box == '\n' || box == ' ') box = getchar();
                     else break;
                 }
@@ -42,7 +42,7 @@ char** getValuesArraymem() {
 int** memArray() {
     int i;
     int **mem;
-    mem = calloc((rows+1), sizeof(int*));
+    mem = calloc((rows+1), sizeof(int*)); //calloc αντι για malloc καθώς έτσι μπορούμε να δόυμε σε ποιά σημεία έχουν ήδη πρσγματοποιηθεί οι αντίστοιχες πράξεςι (αν mem[i][j] !-= τότε επέστρεωε την τιμή σε εκείνο το σημείο + Aij)
     for(i = 0 ; i < rows+1 ; i++) {
         mem[i] = calloc((columns+1), sizeof(int));
     }
@@ -83,9 +83,6 @@ int memoize(char **array, int **mem, int i, int j) {
 int count;
 /*Η δομή έιναι πρακτικά ίδια με την memoize*/
 
-void justPrint() {
-    printf("Path is: ");
-}
 
 void printPath(char **array, int **mem, int i, int j) { // Χρειαζόμαστε και τον πίνακα mem καθώς μπορούμε να συγκρίνουμε σε ποιό κελή έχομυ αποθηκευεμόνο το μεγαλύτερο νούμερο 
     if(i == 1 && j > 1 && j <= columns) printPath(array, mem, i, j-1);

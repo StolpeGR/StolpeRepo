@@ -128,9 +128,9 @@ NAME<br>
 
 SYNOPSIS<br>  
 
-&emsp;#include "rover.h"
+&emsp;#include "rover.h"<br>  
 
-&emsp;int recurse(char **array, int, int);
+&emsp;int recurse(char **array, int, int);<br>
 &emsp;memoize(char **array, int **mem, int, int);<br> 
 
 DESCRIPTION<br>  
@@ -223,6 +223,8 @@ time ./rover --mode=dp < rand1000x1000.txt
 
 Με την εντολή extern μας δίνεται η δυνατότα να αναφερθούμε σε μεταβλητές, η δήλωση των οποίων βρίσκεται σε άλλο πηγαίο αρχείο<br>  
 
+- Makefile exists!<br>
+Με την εντολή make -r μπορείται να μεταγλωτίσετε το πρόγραμμα μου ;) 
 
 ## Πηγές
 https://stackoverflow.com/questions/43298938/space-complexity-of-recursive-function4<br>
